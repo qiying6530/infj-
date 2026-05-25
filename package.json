@@ -1,0 +1,14 @@
+{
+  "name": "infj-mood-station",
+  "version": "1.0.0",
+  "description": "INFJ心情小站 - 一个安静的角落，留给向内生长的灵魂",
+  "main": "server/app.js",
+  "scripts": {
+    "start": "node server/app.js",
+    "dev": "node server/app.js"
+  },
+  "dependencies": {
+    "express": "^4.18.0",
+    "uuid": "^9.0.0"
+  }
+}

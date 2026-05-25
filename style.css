@@ -1,0 +1,482 @@
+/* ===== INFJ心情小站 · 全局样式 ===== */
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600&family=ZCOOL+XiaoWei&display=swap');
+
+:root {
+  --fog-blue: #b8cdd6;
+  --milk-white: #faf8f5;
+  --sage-green: #c5d5c8;
+  --warm-grey: #8a8a8a;
+  --deep-grey: #4a4a4a;
+  --soft-shadow: rgba(184, 205, 214, 0.3);
+  --font-body: 'Noto Serif SC', serif;
+  --font-handwrite: 'ZCOOL XiaoWei', serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--milk-white);
+  color: var(--deep-grey);
+  line-height: 1.9;
+  font-size: 16px;
+  font-weight: 300;
+}
+
+/* ===== 导航栏 ===== */
+.nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(250, 248, 245, 0.92);
+  backdrop-filter: blur(12px);
+  z-index: 1000;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(184, 205, 214, 0.2);
+}
+
+.nav-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 30px;
+}
+
+.nav-logo {
+  font-family: var(--font-handwrite);
+  font-size: 1.3rem;
+  color: var(--deep-grey);
+  text-decoration: none;
+  letter-spacing: 2px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--warm-grey);
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  transition: color 0.3s ease;
+  position: relative;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--deep-grey);
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 1px;
+  background: var(--fog-blue);
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  width: 100%;
+}
+
+/* 移动端菜单 */
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.4rem;
+  cursor: pointer;
+  color: var(--deep-grey);
+}
+
+@media (max-width: 680px) {
+  .nav-toggle { display: block; }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 60px;
+    left: 0;
+    width: 100%;
+    background: var(--milk-white);
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 0;
+    gap: 18px;
+    border-bottom: 1px solid rgba(184, 205, 214, 0.3);
+  }
+  .nav-links.open { display: flex; }
+}
+
+/* ===== 通用容器 ===== */
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 120px 30px 80px;
+}
+
+.page-title {
+  font-family: var(--font-handwrite);
+  font-size: 1.8rem;
+  text-align: center;
+  margin-bottom: 12px;
+  color: var(--deep-grey);
+  font-weight: 400;
+}
+
+.page-subtitle {
+  text-align: center;
+  color: var(--warm-grey);
+  font-size: 0.88rem;
+  margin-bottom: 60px;
+  letter-spacing: 1px;
+}
+
+/* ===== 首页 · 今日呼吸 ===== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 30px;
+}
+
+.hero-quote {
+  font-family: var(--font-handwrite);
+  font-size: 1.6rem;
+  line-height: 2.2;
+  color: var(--deep-grey);
+  max-width: 520px;
+  margin-bottom: 50px;
+  opacity: 0;
+  animation: fadeIn 2s ease forwards;
+}
+
+.hero-date {
+  font-size: 0.8rem;
+  color: var(--warm-grey);
+  letter-spacing: 3px;
+  margin-bottom: 60px;
+  opacity: 0;
+  animation: fadeIn 2s ease 0.6s forwards;
+}
+
+.hero-enter {
+  display: inline-block;
+  padding: 12px 36px;
+  border: 1px solid var(--fog-blue);
+  border-radius: 30px;
+  color: var(--warm-grey);
+  text-decoration: none;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  transition: all 0.4s ease;
+  opacity: 0;
+  animation: fadeIn 2s ease 1.2s forwards;
+}
+
+.hero-enter:hover {
+  background: var(--fog-blue);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px var(--soft-shadow);
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+/* ===== 树洞信箱 ===== */
+.treehouse-form {
+  background: white;
+  border-radius: 16px;
+  padding: 40px;
+  box-shadow: 0 4px 30px rgba(184, 205, 214, 0.15);
+  margin-bottom: 60px;
+}
+
+.treehouse-form textarea {
+  width: 100%;
+  min-height: 150px;
+  border: none;
+  border-bottom: 1px solid var(--fog-blue);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  line-height: 1.9;
+  color: var(--deep-grey);
+  resize: vertical;
+  padding: 12px 0;
+  background: transparent;
+  outline: none;
+}
+
+.treehouse-form textarea::placeholder {
+  color: #c0c0c0;
+  font-style: italic;
+}
+
+.treehouse-form button {
+  margin-top: 24px;
+  padding: 10px 32px;
+  background: transparent;
+  border: 1px solid var(--fog-blue);
+  border-radius: 24px;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: var(--warm-grey);
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+}
+
+.treehouse-form button:hover {
+  background: var(--fog-blue);
+  color: white;
+}
+
+.treehouse-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.treehouse-card {
+  background: white;
+  border-radius: 12px;
+  padding: 30px 36px;
+  box-shadow: 0 2px 20px rgba(184, 205, 214, 0.1);
+  position: relative;
+  transition: transform 0.3s ease;
+}
+
+.treehouse-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 30px rgba(184, 205, 214, 0.2);
+}
+
+.treehouse-card p {
+  font-size: 0.93rem;
+  line-height: 2;
+  color: var(--deep-grey);
+}
+
+.treehouse-card .meta {
+  margin-top: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.treehouse-card .time {
+  font-size: 0.75rem;
+  color: #bbb;
+}
+
+.hug-btn {
+  background: none;
+  border: 1px solid var(--sage-green);
+  border-radius: 20px;
+  padding: 4px 14px;
+  font-size: 0.75rem;
+  color: var(--warm-grey);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.hug-btn:hover {
+  background: var(--sage-green);
+  color: white;
+}
+
+/* ===== 灵魂碎片 ===== */
+.fragments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+}
+
+.fragment-item {
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(184, 205, 214, 0.2);
+}
+
+.fragment-item:last-child {
+  border-bottom: none;
+}
+
+.fragment-item h3 {
+  font-family: var(--font-handwrite);
+  font-size: 1.2rem;
+  font-weight: 400;
+  margin-bottom: 16px;
+  color: var(--deep-grey);
+}
+
+.fragment-item .poem {
+  font-size: 0.92rem;
+  line-height: 2.4;
+  color: var(--deep-grey);
+  padding-left: 20px;
+  border-left: 2px solid var(--fog-blue);
+  white-space: pre-line;
+}
+
+.fragment-item .author {
+  margin-top: 20px;
+  text-align: right;
+  font-size: 0.8rem;
+  color: var(--warm-grey);
+  font-style: italic;
+}
+
+/* ===== 自愈手册 ===== */
+.heal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.heal-card {
+  background: white;
+  border-radius: 14px;
+  padding: 32px 28px;
+  box-shadow: 0 3px 20px rgba(184, 205, 214, 0.12);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  color: inherit;
+}
+
+.heal-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 35px rgba(184, 205, 214, 0.25);
+}
+
+.heal-card .emoji {
+  font-size: 2rem;
+  margin-bottom: 14px;
+}
+
+.heal-card h3 {
+  font-family: var(--font-handwrite);
+  font-size: 1.05rem;
+  font-weight: 400;
+  margin-bottom: 10px;
+}
+
+.heal-card p {
+  font-size: 0.82rem;
+  color: var(--warm-grey);
+  line-height: 1.8;
+}
+
+/* 自愈详情 */
+.heal-detail {
+  background: white;
+  border-radius: 16px;
+  padding: 50px 44px;
+  box-shadow: 0 4px 30px rgba(184, 205, 214, 0.12);
+  display: none;
+}
+
+.heal-detail.active {
+  display: block;
+}
+
+.heal-detail h2 {
+  font-family: var(--font-handwrite);
+  font-size: 1.4rem;
+  font-weight: 400;
+  margin-bottom: 28px;
+}
+
+.heal-detail .tip-list {
+  list-style: none;
+  padding: 0;
+}
+
+.heal-detail .tip-list li {
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(184, 205, 214, 0.15);
+  font-size: 0.9rem;
+  line-height: 1.9;
+}
+
+.heal-detail .tip-list li:last-child {
+  border-bottom: none;
+}
+
+.heal-detail .back-btn {
+  display: inline-block;
+  margin-top: 30px;
+  font-size: 0.82rem;
+  color: var(--warm-grey);
+  text-decoration: none;
+  border-bottom: 1px solid var(--fog-blue);
+  padding-bottom: 2px;
+  cursor: pointer;
+}
+
+/* ===== 页脚 ===== */
+.footer {
+  text-align: center;
+  padding: 50px 30px;
+  color: var(--warm-grey);
+  font-size: 0.78rem;
+  letter-spacing: 1px;
+  border-top: 1px solid rgba(184, 205, 214, 0.2);
+}
+
+/* ===== 提示消息 ===== */
+.toast {
+  position: fixed;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: rgba(74, 74, 74, 0.9);
+  color: white;
+  padding: 12px 28px;
+  border-radius: 24px;
+  font-size: 0.82rem;
+  opacity: 0;
+  transition: all 0.4s ease;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ===== 动画 ===== */
+.fade-up {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.8s ease;
+}
+
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}

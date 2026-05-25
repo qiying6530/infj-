@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>树洞信箱 · INFJ心情小站</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo">心情小站</a>
+      <button class="nav-toggle" onclick="toggleNav()">&#9776;</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../index.html">今日呼吸</a></li>
+        <li><a href="treehouse.html" class="active">树洞信箱</a></li>
+        <li><a href="fragments.html">灵魂碎片</a></li>
+        <li><a href="healing.html">自愈手册</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container">
+    <h1 class="page-title">树洞信箱</h1>
+    <p class="page-subtitle">在这里，你的声音会被温柔地接住</p>
+
+    <!-- 投递表单 -->
+    <div class="treehouse-form fade-up">
+      <textarea id="msgInput" placeholder="想说什么就说什么，这里没有人会评判你..."></textarea>
+      <button onclick="submitMessage()">投进树洞</button>
+    </div>
+
+    <!-- 信件列表 -->
+    <div class="treehouse-list" id="messageList">
+      <!-- 动态加载 -->
+    </div>
+  </main>
+
+  <footer class="footer">
+    一个安静的角落，留给向内生长的灵魂
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="../js/main.js"></script>
+  <script>
+    const API_BASE = '/api';
+
+    // 加载消息
+    async function loadMessages() {
+      try {
+        const res = await fetch(API_BASE + '/messages');
+        const messages = await res.json();
+        renderMessages(messages);
+      } catch (e) {
+        // 离线模式：从本地读取
+        const local = JSON.parse(localStorage.getItem('treehouse_msgs') || '[]');
+        renderMessages(local);
+      }
+    }
+
+    function renderMessages(messages) {
+      const list = document.getElementById('messageList');
+      if (messages.length === 0) {
+        list.innerHTML = '<p style="text-align:center;color:#bbb;font-size:0.88rem;">还没有人投递信件，你愿意做第一个吗？</p>';
+        return;
+      }
+      list.innerHTML = messages.map(msg => `
+        <div class="treehouse-card fade-up">
+          <p>${escapeHtml(msg.content)}</p>
+          <div class="meta">
+            <span class="time">${timeAgo(msg.createdAt)}</span>
+            <button class="hug-btn" onclick="hugMessage('${msg.id}', this)">
+              轻轻抱一下 ${msg.hugs || 0}
+            </button>
+          </div>
+        </div>
+      `).join('');
+      initFadeUp();
+    }
+
+    // 提交消息
+    async function submitMessage() {
+      const input = document.getElementById('msgInput');
+      const content = input.value.trim();
+      if (!content) {
+        showToast('写点什么再投递吧');
+        return;
+      }
+      if (content.length > 500) {
+        showToast('最多500字就够了，慢慢说');
+        return;
+      }
+
+      try {
+        const res = await fetch(API_BASE + '/messages', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ content })
+        });
+        if (res.ok) {
+          input.value = '';
+          showToast('已经投进树洞了，谢谢你的信任');
+          loadMessages();
+        }
+      } catch (e) {
+        // 离线模式
+        const local = JSON.parse(localStorage.getItem('treehouse_msgs') || '[]');
+        local.unshift({
+          id: Date.now().toString(),
+          content,
+          createdAt: new Date().toISOString(),
+          hugs: 0
+        });
+        localStorage.setItem('treehouse_msgs', JSON.stringify(local));
+        input.value = '';
+        showToast('已经投进树洞了，谢谢你的信任');
+        loadMessages();
+      }
+    }
+
+    // 抱一下
+    async function hugMessage(id, btn) {
+      try {
+        await fetch(API_BASE + '/messages/' + id + '/hug', { method: 'POST' });
+        loadMessages();
+      } catch (e) {
+        const local = JSON.parse(localStorage.getItem('treehouse_msgs') || '[]');
+        const msg = local.find(m => m.id === id);
+        if (msg) { msg.hugs = (msg.hugs || 0) + 1; }
+        localStorage.setItem('treehouse_msgs', JSON.stringify(local));
+        loadMessages();
+      }
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML.replace(/\n/g, '<br>');
+    }
+
+    loadMessages();
+  </script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>INFJ心情小站 · 今日呼吸</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- 导航 -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">心情小站</a>
+      <button class="nav-toggle" onclick="toggleNav()">&#9776;</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="active">今日呼吸</a></li>
+        <li><a href="pages/treehouse.html">树洞信箱</a></li>
+        <li><a href="pages/fragments.html">灵魂碎片</a></li>
+        <li><a href="pages/healing.html">自愈手册</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- 首页 · 今日呼吸 -->
+  <main class="hero">
+    <p class="hero-quote" id="dailyQuote">你不需要时刻发光<br>安静地存在，也是一种力量</p>
+    <span class="hero-date" id="heroDate"></span>
+    <a href="pages/treehouse.html" class="hero-enter">进入小站</a>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    一个安静的角落，留给向内生长的灵魂
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/main.js"></script>
+  <script>
+    // 每日一句
+    const quotes = [
+      "你不需要时刻发光\n安静地存在，也是一种力量",
+      "内向不是缺陷\n是灵魂选择了更深的河流",
+      "今天也辛苦了\n允许自己什么都不做",
+      "你的敏感是一份礼物\n不必为此道歉",
+      "慢慢来\n比较快",
+      "世界很吵\n但你的内心可以很静",
+      "不必回复所有消息\n你有权安静地存在",
+      "一个人待着\n不叫孤独，叫自由",
+      "你的疲惫是真实的\n不需要和别人的痛苦比较",
+      "即使没有人看见\n你的努力也算数"
+    ];
+
+    const today = new Date();
+    const dayIndex = today.getDate() % quotes.length;
+    const quoteEl = document.getElementById('dailyQuote');
+    quoteEl.innerHTML = quotes[dayIndex].replace(/\n/g, '<br>');
+
+    document.getElementById('heroDate').textContent =
+      today.getFullYear() + '年' + (today.getMonth()+1) + '月' + today.getDate() + '日';
+  </script>
+</body>
+</html>

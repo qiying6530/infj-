@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>自愈手册 · INFJ心情小站</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo">心情小站</a>
+      <button class="nav-toggle" onclick="toggleNav()">&#9776;</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../index.html">今日呼吸</a></li>
+        <li><a href="treehouse.html">树洞信箱</a></li>
+        <li><a href="fragments.html">灵魂碎片</a></li>
+        <li><a href="healing.html" class="active">自愈手册</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container">
+    <h1 class="page-title">自愈手册</h1>
+    <p class="page-subtitle">当情绪来敲门，这里有温柔的应答</p>
+
+    <!-- 卡片网格 -->
+    <div class="heal-grid" id="healGrid">
+
+      <div class="heal-card fade-up" onclick="showDetail('overthinking')">
+        <div class="emoji">🌀</div>
+        <h3>想太多的时候</h3>
+        <p>大脑停不下来，反复回放，对未来过度推演</p>
+      </div>
+
+      <div class="heal-card fade-up" onclick="showDetail('social-fatigue')">
+        <div class="emoji">🫧</div>
+        <h3>社交疲惫时</h3>
+        <p>人群让你耗尽能量，需要独处来充电</p>
+      </div>
+
+      <div class="heal-card fade-up" onclick="showDetail('perfectionism')">
+        <div class="emoji">🪞</div>
+        <h3>完美主义作祟</h3>
+        <p>对自己要求太高，做不到就自我否定</p>
+      </div>
+
+      <div class="heal-card fade-up" onclick="showDetail('not-enough')">
+        <div class="emoji">🍂</div>
+        <h3>觉得自己不够好</h3>
+        <p>持续低价值感，总觉得别人更优秀</p>
+      </div>
+
+      <div class="heal-card fade-up" onclick="showDetail('boundary')">
+        <div class="emoji">🚪</div>
+        <h3>不会拒绝别人</h3>
+        <p>害怕伤害关系，总是牺牲自己的需求</p>
+      </div>
+
+      <div class="heal-card fade-up" onclick="showDetail('emptiness')">
+        <div class="emoji">🌫️</div>
+        <h3>空虚无意义感</h3>
+        <p>做什么都提不起劲，找不到方向</p>
+      </div>
+
+    </div>
+
+    <!-- 详情面板 -->
+    <div class="heal-detail" id="healDetail">
+      <h2 id="detailTitle"></h2>
+      <ul class="tip-list" id="detailTips"></ul>
+      <a class="back-btn" onclick="hideDetail()">← 返回手册</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    一个安静的角落，留给向内生长的灵魂
+  </footer>
+
+  <div class="toast" id="toast"></div>
+  <script src="../js/main.js"></script>
+  <script>
+    const healData = {
+      'overthinking': {
+        title: '🌀 想太多的时候',
+        tips: [
+          '试着写下来——把脑子里的念头倒在纸上，它们就不会一直在旋转了',
+          '设一个"担忧时间"：每天给自己15分钟专门用来想，其他时间告诉大脑"等一下再想"',
+          '回到五感：说出你现在看到的3样东西、听到的2种声音、闻到的1种气味',
+          '提醒自己：你正在用100%的精力解决一个可能只有10%概率发生的事',
+          '动起来——散步、拉伸、做家务，让身体把大脑从循环里拉出来',
+          '对自己说："这个想法我收到了，但我现在不需要处理它"'
+        ]
+      },
+      'social-fatigue': {
+        title: '🫧 社交疲惫时',
+        tips: [
+          '你不需要为"想独处"找理由——这是一个正当的需求，不是逃避',
+          '给自己安排"恢复日"：提前在日程里留白，就像预约一样重要',
+          '练习最短回复："好的""下次吧""我需要休息一下"——不解释也可以',
+          '创建你的"能量补给清单"：听雨声、泡澡、看云、画画……随时取用',
+          '社交后给自己30分钟缓冲时间，什么都不做，让情绪慢慢落地',
+          '记住：你的社交电池容量比别人小，但充满电后的你同样闪亮'
+        ]
+      },
+      'perfectionism': {
+        title: '🪞 完美主义作祟',
+        tips: [
+          '"做完"比"做好"更重要——先让60分的版本存在，再慢慢调整',
+          '问自己：一年后这件事还重要吗？如果不是，那现在不必苛求完美',
+          '试试"丑陋初稿法"：故意允许第一遍是粗糙的，享受修改的过程',
+          '把"我应该做到"换成"我愿意尝试"——你对待自己的语言很重要',
+          '列一个"足够好"清单：今天做了哪些事？即使很小，也写下来',
+          '对自己说：我不需要完美才值得被爱'
+        ]
+      },
+      'not-enough': {
+        title: '🍂 觉得自己不够好',
+        tips: [
+          '你看到的别人是"精华集锦"，而你用"幕后花絮"在和他们比',
+          '今天试着完成一件小事就好——哪怕只是喝够了水、按时吃饭',
+          '翻翻手机相册，找到一个让你微笑的瞬间——那时的你也是真实的你',
+          '写下三个你知道但总是忽略的优点：温柔算、善良算、能共情也算',
+          '低价值感往往在疲惫时最强烈——先休息，再评价自己',
+          '问问你最好的朋友，ta会怎么形容你？那个答案更接近真实'
+        ]
+      },
+      'boundary': {
+        title: '🚪 不会拒绝别人',
+        tips: [
+          '拒绝不等于伤害——一段健康的关系能承受偶尔的"不"',
+          '练习延迟回复："我想一下再回复你"——给自己思考的时间',
+          '区分"我想做"和"我觉得应该做"——后者往往是别人的需求',
+          '设立小边界开始：今天试着在一件小事上说"这次不方便"',
+          '提醒自己：每一次勉强的"好"，都是对自己说的"不"',
+          '你的善良不应该以消耗自己为代价——照顾好自己，才能真诚地对待别人'
+        ]
+      },
+      'emptiness': {
+        title: '🌫️ 空虚无意义感',
+        tips: [
+          '这种感觉会过去的——它是一种信号，不是一种定义',
+          '不要急着找"意义"——先找一个能让你有一点点感觉的小事',
+          '走出门看看天空、触摸一片叶子、闻一闻空气——让感官替大脑工作',
+          '列一个"曾经让我心动的事"清单——不需要现在就去做，只是记得你有过热情',
+          '也许你需要的不是意义，而是休息——空虚有时候是身体在要求你停下来',
+          '今天只需要做一件事：存在。这就够了。'
+        ]
+      }
+    };
+
+    function showDetail(key) {
+      const data = healData[key];
+      if (!data) return;
+      document.getElementById('healGrid').style.display = 'none';
+      const detail = document.getElementById('healDetail');
+      document.getElementById('detailTitle').textContent = data.title;
+      document.getElementById('detailTips').innerHTML =
+        data.tips.map(t => `<li>${t}</li>`).join('');
+      detail.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function hideDetail() {
+      document.getElementById('healDetail').classList.remove('active');
+      document.getElementById('healGrid').style.display = 'grid';
+    }
+  </script>
+</body>
+</html>
